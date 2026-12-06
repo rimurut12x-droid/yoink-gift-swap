@@ -226,9 +226,9 @@ const Server: React.FC<{ from: number }> = ({ from }) => {
         );
       })}
       {prog(t, sockAt, sockAt + 0.6) > 0.5 && <div style={{ position: "absolute", left: 470, top: 250, fontFamily: BODY, fontWeight: 700, fontSize: 28, color: C.gold, opacity: prog(t, sockAt + 0.3, sockAt + 0.8) }}>WebSockets</div>}
-      <Box x={680} y={260} w={640} h={520} t={t} at={AT.server + 0.6} hot title="One long-lived process" lines={["🎁 every room in memory", "⏱️ 30-second turn clock", "🧝 elf bots that steal the most-loved gifts", "📈 onHealthCheck: sockets, rooms, games"]} />
+      <Box x={680} y={260} w={640} h={520} t={t} at={AT.server + 0.6} hot title="One long-lived process" lines={["🎁 every room in memory", "⏱️ 30-second turn clock", "🧝 elf bots that chase loved gifts", "📈 onHealthCheck load metrics"]} />
       <div style={{ position: "absolute", left: 1320, top: 500, width: 140 * prog(t, blobAt, blobAt + 0.5), height: 6, background: C.gold, borderRadius: 3 }} />
-      <Box x={1470} y={300} w={370} h={440} t={t} at={blobAt} title="Netlify Blobs" lines={["onShutdown: save rooms", "sockets close with 1012", "onStart: restore rooms", "the party continues"]} />
+      <Box x={1470} y={300} w={370} h={440} t={t} at={blobAt} title="Netlify Blobs" lines={["onShutdown → save", "close with 1012", "onStart → restore", "party continues"]} />
       <div style={{ position: "absolute", left: 690, top: 800, fontFamily: BODY, fontSize: 28, color: C.muted, opacity: prog(t, clockAt, clockAt + 0.5) }}>netlify/server/index.mjs · scales to zero · no other backend</div>
     </AbsoluteFill>
   );
