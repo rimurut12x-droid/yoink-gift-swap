@@ -5,3 +5,7 @@ video/node_modules/
 video/out/
 .DS_Store
 .claude/
+video/public/*.webm
+video/public/*.wav
+video/public/vo/
+video/src/marks.json
