@@ -9,8 +9,8 @@ Deadline: Monday 2026-12-07 23:59 PT = **2026-12-08 07:59 UTC**. No production d
 | Email | (the email on your Netlify account) |
 | App name | Yoink! |
 | One-line description | A live white-elephant gift swap: wrap a gift, unwrap a mystery box, or yoink the gift you really want, from any phone. |
-| Live Netlify site URL | <!-- LIVE_URL --> |
-| Netlify team | <!-- TEAM --> |
+| Live Netlify site URL | https://yoink-gift-swap.netlify.app |
+| Netlify team | rimurut12x-droid’s team |
 | Theme | Gifting or games (week 1) |
 | Netlify primitive | Netlify Server |
 | How the app uses it | One long-lived Netlify Server process is the whole game backend: it holds every party in memory, keeps a WebSocket open to every player (upgradeWebSocket), and runs the 30-second turn clock and the elf bots on a timer. onShutdown saves every room to Netlify Blobs and closes sockets with 1012, onStart restores them, so a party survives scale-to-zero and redeploys; onHealthCheck reports sockets, rooms and games. |
@@ -27,4 +27,4 @@ The backend is a single Netlify Server entry file. It needs a long-lived process
 ## Social post (optional, #NetlifyUnwrapped)
 
 > Made Yoink!, a live white-elephant gift swap for the holidays. Wrap a gift, unwrap a mystery, or yoink the good stuff from your friends. One Netlify Server process runs every party over WebSockets, and lifecycle hooks save the game to Blobs when it scales to zero. #NetlifyUnwrapped
-> <!-- LIVE_URL -->
+> https://yoink-gift-swap.netlify.app

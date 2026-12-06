@@ -265,10 +265,10 @@ export const Yoink: React.FC = () => {
   const host = mark("host");
   const start = mark("start");
   const yoink = mark("yoink");
-  const fin = mark("final-yoink") || mark("keep");
+  const fin = mark("final-yoink") || mark("keep") || mark("awards") - 3;
   const awards = mark("awards");
   const wrapSeg = fit(host - 0.4, start - 0.6, len("wrap"));
-  const playSeg = fit(start - 0.3, Math.max(yoink + 3, start + 12), len("play"));
+  const playSeg = fit(start + 1.5, Math.max(yoink + 2.5, start + 12), len("play"));
   const finSeg = fit(fin - 2.4, awards + 4.5, len("final"));
 
   return (
@@ -281,7 +281,7 @@ export const Yoink: React.FC = () => {
         <Gameplay from={S("wrap")} seg={wrapSeg} tags={[{ at: CLIPS[5].at + 0.3, text: "Joined from a phone", x: 1330, y: 20 }]} />
       </Sequence>
       <Sequence from={S("play")} durationInFrames={dur("play")}>
-        <Gameplay from={S("play")} seg={playSeg} tags={[{ at: AT.play + (yoink - start) / playSeg.rate, text: "YOINK!", x: 640, y: 40 }]} />
+        <Gameplay from={S("play")} seg={playSeg} tags={[{ at: AT.play + (yoink - playSeg.from) / playSeg.rate, text: "YOINK!", x: 640, y: 40 }]} />
       </Sequence>
       <Sequence from={S("final")} durationInFrames={dur("final")}>
         <Gameplay from={S("final")} seg={finSeg} tags={[{ at: AT.final + 1.2, text: "Awards for the Grinch 😈", x: 520, y: 20 }]} />
