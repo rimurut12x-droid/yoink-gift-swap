@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+  command = "echo 'static frontend, server in netlify/server'"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/r/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yoink! — the live gift swap</title>
+  <meta name="description" content="A real-time white-elephant gift swap. Bring a wrapped gift, unwrap a mystery, or yoink the one you really want. Runs on Netlify Server." />
+  <meta property="og:title" content="Yoink! — the live gift swap" />
+  <meta property="og:description" content="Bring a gift. Unwrap a mystery. Yoink the good stuff." />
+  <meta property="og:image" content="/og.png" />
+  <meta name="theme-color" content="#0e2a22" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/">Yoink<span>!</span></a>
+    <div class="top-right">
+      <button class="icon-btn" id="mute" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main id="home" class="screen">
+    <section class="hero">
+      <p class="kicker">A live gift swap for the holidays</p>
+      <h1>Bring a gift.<br />Unwrap a mystery.<br /><em>Yoink</em> the good stuff.</h1>
+      <p class="lede">Everyone wraps one gift. On your turn, open a mystery box or steal an unwrapped gift from someone else. Steal it three times and it's locked. Play with friends on any phone, or fill the table with elf bots.</p>
+      <div class="cta">
+        <button class="btn btn-big btn-red" id="host">Host a party</button>
+        <form class="join-code" id="joinForm">
+          <input id="codeInput" maxlength="4" placeholder="CODE" autocomplete="off" aria-label="Party code" />
+          <button class="btn btn-big" type="submit">Join</button>
+        </form>
+      </div>
+      <p class="err" id="homeErr" role="alert"></p>
+    </section>
+
+    <section class="how">
+      <div class="step"><b>1</b><h3>Wrap</h3><p>Describe the gift you're bringing. Nobody sees it until it's unwrapped.</p></div>
+      <div class="step"><b>2</b><h3>Unwrap or yoink</h3><p>Open a new box, or take an opened gift. The person you robbed goes next.</p></div>
+      <div class="step"><b>3</b><h3>Final yoink</h3><p>When everything's open, the first player gets one last swap. Then awards!</p></div>
+    </section>
+  </main>
+
+  <!-- ROOM -->
+  <main id="room" class="screen" hidden>
+    <div class="room-bar">
+      <div>
+        <div class="label">Party code</div>
+        <div class="code" id="roomCode">----</div>
+      </div>
+      <button class="btn btn-ghost" id="copyLink">Copy invite link</button>
+      <div class="status" id="status"></div>
+    </div>
+
+    <section id="joinPanel" class="panel" hidden>
+      <h2>Wrap your gift</h2>
+      <form id="wrapForm" class="wrap-form">
+        <label>Your name<input id="nameInput" maxlength="18" required placeholder="e.g. Sam" /></label>
+        <label>What are you bringing?<input id="giftInput" maxlength="40" required placeholder="e.g. A tiny disco ball" /></label>
+        <label>Gift tag (optional)<input id="noteInput" maxlength="60" placeholder="e.g. For your desk. Obviously." /></label>
+        <div class="emoji-pick" id="emojiPick" role="radiogroup" aria-label="Gift icon"></div>
+        <button class="btn btn-big btn-red" type="submit">Wrap it &amp; join</button>
+      </form>
+      <p class="hint">Just watching? You can stay on this page as a spectator.</p>
+    </section>
+
+    <section id="turnBanner" class="turn" hidden>
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" class="ring-bg" /><circle cx="18" cy="18" r="16" class="ring-fg" id="ringFg" /></svg><span id="ringText">30</span></div>
+      <div class="turn-text"><div id="turnTitle"></div><div id="turnSub" class="sub"></div></div>
+      <button class="btn" id="keepBtn" hidden>Keep my gift</button>
+    </section>
+
+    <div class="board">
+      <section class="pile-wrap">
+        <h3 class="sec">Under the tree <span id="pileCount"></span></h3>
+        <div class="pile" id="pile"></div>
+        <div class="lobby-actions" id="lobbyActions" hidden>
+          <button class="btn" id="addBot">+ Add an elf bot</button>
+          <button class="btn btn-red" id="startBtn">Start the swap</button>
+          <p class="hint" id="lobbyHint"></p>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <h3 class="sec">At the table</h3>
+        <div class="table" id="table"></div>
+      </section>
+
+      <aside class="feed-wrap">
+        <h3 class="sec">Live feed</h3>
+        <ol class="feed" id="feed"></ol>
+      </aside>
+    </div>
+
+    <section id="awards" class="awards" hidden></section>
+
+    <div class="reactions" id="reactions">
+      <button data-e="🎉">🎉</button><button data-e="😱">😱</button><button data-e="😂">😂</button><button data-e="😈">😈</button><button data-e="❤️">❤️</button><button data-e="🎄">🎄</button>
+    </div>
+  </main>
+
+  <div class="stage" id="stage" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <span id="serverInfo">Connecting to the party server…</span>
+    <span>Built on <a href="https://docs.netlify.com/build/server/" target="_blank" rel="noopener">Netlify Server</a> · <a href="https://github.com/rimurut12x-droid/yoink-gift-swap" target="_blank" rel="noopener">source</a></span>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
