@@ -15,7 +15,7 @@ Deadline: Monday 2026-12-07 23:59 PT = **2026-12-08 07:59 UTC**. No production d
 | Netlify primitive | Netlify Server |
 | How the app uses it | One long-lived Netlify Server process is the whole game backend: it holds every party in memory, keeps a WebSocket open to every player (upgradeWebSocket), and runs the 30-second turn clock and the elf bots on a timer. onShutdown saves every room to Netlify Blobs and closes sockets with 1012, onStart restores them, so a party survives scale-to-zero and redeploys; onHealthCheck reports sockets, rooms and games. |
 | Code link (optional) | https://github.com/rimurut12x-droid/yoink-gift-swap |
-| Demo video (if asked / for social) | <!-- VIDEO --> |
+| Demo video (if asked / for social) | https://youtu.be/v3WdRJVlmUs |
 | X handle | @0xmaxzz |
 
 ## Longer description (if there is a free-text field)

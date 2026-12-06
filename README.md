@@ -7,7 +7,7 @@ Yoink! is a real-time white-elephant gift swap you play in the browser. Everyone
 Play with friends on any phone (share the 4-letter code), or fill the empty seats with elf bots and play solo.
 
 - **Live app:** https://yoink-gift-swap.netlify.app
-- **Demo video:** <!-- VIDEO -->
+- **Demo video:** https://youtu.be/v3WdRJVlmUs
 - Built for Netlify Unwrapped, week 1 (gifting or games), on **Netlify Server**.
 
 ## How it uses Netlify Server
