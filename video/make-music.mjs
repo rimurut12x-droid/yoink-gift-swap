@@ -1,5 +1,6 @@
 // Original festive music bed, synthesized from scratch (no samples): 128 bpm, C-Am-F-G.
 import { writeFileSync } from "node:fs";
+import path from "node:path";
 const SR = 44100, BPM = 128, BEAT = 60 / BPM, LEN = Number(process.argv[2] || 72);
 const N = Math.floor(SR * LEN);
 const L = new Float32Array(N), R = new Float32Array(N);
@@ -45,5 +46,5 @@ const buf = Buffer.alloc(44 + N * 4);
 buf.write("RIFF", 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write("WAVEfmt ", 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);
 buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write("data", 36); buf.writeUInt32LE(N * 4, 40);
 for (let i = 0; i < N; i++) { buf.writeInt16LE(Math.round((L[i] / peak) * 0.9 * 32767), 44 + i * 4); buf.writeInt16LE(Math.round((R[i] / peak) * 0.9 * 32767), 46 + i * 4); }
-writeFileSync(process.argv[3] || "music.wav", buf);
+writeFileSync(path.basename(process.argv[3] || "music.wav"), buf);
 console.log("wrote", LEN, "s");
