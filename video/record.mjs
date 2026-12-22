@@ -1,9 +1,21 @@
 // Records a real 2-human + 2-bot game of Yoink! from two browsers (laptop + phone).
 import { chromium } from "playwright";
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
+import { resolve, normalize, relative } from "node:path";
 
 const BASE = process.argv[2] || "http://localhost:8888";
-const OUT = process.argv[3] || "/tmp/yoink-rec/out";
+
+const OUT = (() => {
+  const raw = process.argv[3] || "/tmp/yoink-rec/out";
+  const base = "/tmp/yoink-rec";
+  const resolved = normalize(resolve(raw));
+  const rel = relative(base, resolved);
+  if (!rel || rel.startsWith("..") || resolve(base, rel) !== resolved) {
+    console.error("rejecting unsafe OUT path:", raw);
+    process.exit(1);
+  }
+  return resolved;
+})();
 mkdirSync(OUT, { recursive: true });
 const exe = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1254/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const browser = await chromium.launch({ executablePath: exe, headless: true });
