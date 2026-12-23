@@ -3,6 +3,9 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 
+// Only allow fixed, unwriteable directories in PATH (sonar:S4036)
+process.env.PATH = "/usr/bin:/bin";
+
 const RATE = process.env.RATE || "185";
 // [scene, caption text, spoken text (optional)]
 const S = [
