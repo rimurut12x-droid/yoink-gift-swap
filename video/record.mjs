@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 
 const BASE = process.argv[2] || "http://localhost:8888";
-const OUT = process.argv[3] || "/tmp/yoink-rec/out";
+const OUT = process.argv[3] || `${process.env.HOME}/yoink-rec/out`;
 mkdirSync(OUT, { recursive: true });
 const exe = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1254/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const browser = await chromium.launch({ executablePath: exe, headless: true });
