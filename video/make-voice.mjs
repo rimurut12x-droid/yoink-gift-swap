@@ -34,9 +34,9 @@ S.forEach(([scene, text, spoken], i) => {
   prevScene = scene;
   const aiff = `/tmp/yk_vo_${i}.aiff`;
   const wav = `public/vo/s${String(i).padStart(2, "0")}.wav`;
-  execFileSync("say", ["-v", "Samantha", "-r", RATE, "-o", aiff, spoken || text]);
-  execFileSync("afconvert", ["-f", "WAVE", "-d", "LEI16@44100", aiff, wav]);
-  const dur = Number(/estimated duration: ([\d.]+)/.exec(execFileSync("afinfo", [wav]).toString())[1]);
+  execFileSync("/usr/bin/say", ["-v", "Samantha", "-r", RATE, "-o", aiff, spoken || text]);
+  execFileSync("/usr/bin/afconvert", ["-f", "WAVE", "-d", "LEI16@44100", aiff, wav]);
+  const dur = Number(/estimated duration: ([\d.]+)/.exec(execFileSync("/usr/bin/afinfo", [wav]).toString())[1]);
   clips.push({ src: wav.replace("public/", ""), at: Number(t.toFixed(3)), dur: Number(dur.toFixed(3)) });
   const ws = text.split(" ");
   const weight = ws.map((w) => w.replace(/[^A-Za-z0-9]/g, "").length + 2);
